@@ -1,0 +1,12 @@
+# В git корня — только его собственные файлы: репо проекта — свои git-репо, local/ — локальное
+/*
+!/.gitignore
+!/CLAUDE.md
+!/LICENSE
+!/.claude/
+/.claude/*
+!/.claude/settings.json
+!/.claude/skills/
+!/.template/
+# README шаблона: в корне проекта его нет — /init-root снимает файл вместе с этими двумя строками
+!/README.md

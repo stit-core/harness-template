@@ -1,0 +1,110 @@
+<div align="center">
+
+# harness-template
+
+### Корень проекта stit: одна папка, одна карта, одна сессия
+
+Шаблон корня проекта экосистемы stit — небольшого репо `<org>/harness`, рабочая копия которого —
+сама папка организации `~/git/<org>/`: карта проекта `CLAUDE.md`, общие запреты сессии и два скилла
+корня. Из корня одна сессия Claude Code ведёт всю работу — стратегию, инфру и код, в каждом репо его
+скиллами.
+
+[![License](https://img.shields.io/badge/license-Apache--2.0-2563eb)](LICENSE)
+[![Часть stit](https://img.shields.io/badge/stit-открытые_шаблоны-6366f1)](https://github.com/stit-core)
+[![Version](https://img.shields.io/badge/version-0.1.0-0ea5e9)](.template/version)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-сессия_корня-22c55e)](#что-внутри)
+
+</div>
+
+> Разработка идёт в приватном Gitea (`git.stit.tech/stit-core/harness-template`), публичное зеркало — [github.com/stit-core/harness-template](https://github.com/stit-core/harness-template). Как с ним работать вне инфраструктуры stit — в [профиле stit-core](https://github.com/stit-core).
+
+---
+
+## Место в экосистеме
+
+```
+~/git/<org>/            ← вы здесь: корень проекта <org>/harness — CLAUDE.md, .claude/, local/
+├─ strategy/            ← business-strategy-template: проектирование — первым после корня
+├─ infra/               ← project-infra-template-compose: хаб — программы сквозных задач, выкатка
+├─ backend/ frontend/ site/ <bot>/ mobile/   ← код по stable-артефактам strategy
+└─ .profile/ .github/   ← профили организации в Gitea и на GitHub
+```
+
+Корень заводится первым: с него проект начинается, в его папки клонируются все репо, и из него
+ведётся вся работа. Устройство корня —
+[`project-root.md`](https://github.com/stit-core/project-infra-template-compose/blob/main/docs/reference/project-root.md),
+карта экосистемы и порядок работы —
+[`ecosystem.md`](https://github.com/stit-core/project-infra-template-compose/blob/main/docs/reference/ecosystem.md)
+в шаблоне хаба.
+
+## Что внутри
+
+| Файл | Что |
+|---|---|
+| [`CLAUDE.md`](CLAUDE.md) | заготовка карты проекта: что где, как развивается проект — порядок работы от корня к коду, как работаем; плейсхолдеры — `<org>` и подсказки по-русски в угловых скобках |
+| [`.claude/settings.json`](.claude/settings.json) | общие запреты сессии корня: обход хуков, переписывание истории, удаление данных, секреты, публикация пакетов; автопамять выключена |
+| [`.gitignore`](.gitignore) | в git корня — только его файлы: репо проекта — свои git-репо, `local/` — локальное |
+| [`/init-root`](.claude/skills/init-root/SKILL.md) | завести корень и поднять репо проекта по порядку: что есть в системе, карта, `local/`, организация, профили, форки шаблонов, публикация |
+| [`/root-status`](.claude/skills/root-status/SKILL.md) | срез «где мы» по всем репо: ветки, незакоммиченное, теги, отставание от шаблонов, сверка с картой |
+| [`.template/version`](.template/version) | версия шаблона, из которой взят корень |
+
+## Как завести корень
+
+Шаги ведёт `/init-root`: смотрит, что уже есть в системе и в папке, и делает недостающее по порядку;
+организации, репо, коммит и push — с «да» человека.
+
+1. **Организация.** В Gitea (`git.stit.tech`) — организация `<org>` с видимостью «ограниченная»,
+   репо в ней публичные: их видят все сотрудники. На GitHub — организация `<org>`, когда проект там
+   публикуется. В обеих — пустой репо `harness`.
+2. **Шаблон — в `~/git/<org>/`.** Рабочая копия корня — сама папка организации, своей папки у неё
+   нет. Форк: в Gitea `stit-core/harness-template` → **Use this template** → `<org>/harness`, затем
+   ```bash
+   git clone git@git.stit.tech:<org>/harness.git ~/git/<org> && cd ~/git/<org>
+   git remote add --no-tags template git@git.stit.tech:stit-core/harness-template.git
+   ```
+   Или копия — клон шаблона с его историей:
+   ```bash
+   git clone --no-tags -o template git@git.stit.tech:stit-core/harness-template.git ~/git/<org>
+   cd ~/git/<org> && git remote add origin git@git.stit.tech:<org>/harness.git
+   git config branch.main.remote origin          # push ветки — в проект, не в шаблон
+   ```
+   Дальше — в обоих случаях:
+   ```bash
+   git remote add github git@github.com:<org>/harness.git
+   git remote set-url --push template no_push    # в шаблон из проекта не пушат
+   ```
+3. **Карта проекта.** `claude` в `~/git/<org>/` → `/init-root`: имя проекта и `<org>` в `CLAUDE.md`,
+   этап и следующий шаг, папка `local/`. `README.md` шаблона уходит: о проекте говорят карта и
+   профиль организации.
+4. **Профили организации** — свои git-репо в папках корня: `.profile/` — `<org>/.profile` в Gitea
+   (`README.md`), `.github/` — `<org>/.github` на GitHub (`profile/README.md`). Текст один: что за
+   проект, статус, репозитории; ссылки — каждый на свой хостинг.
+5. **Форки шаблонов** — вложенными папками, по порядку работы: первым `strategy/`
+   (`business-strategy-template`), код-репо — на шаге кода, по stable-артефактам стратегии. Remote у
+   каждого — `origin` (Gitea `<org>/<репо>`), `github` (GitHub) и `template` (`stit-core/<шаблон>`);
+   как форкать — README шаблона. Новая папка — новая строка «Что где» в `CLAUDE.md`.
+6. **Публикация.** Цельный шаг — коммит и тег: у корня и стратегии — `app-vX.Y.Z` (теги шаблона
+   `vX.Y.Z` приходят в форк стратегии и с ними не смешиваются), у кода — `vX.Y.Z`. Перед push — в
+   папке репо `gitleaks git .` и `gitleaks dir .`; push — в `origin` и `github`.
+
+Где проект сейчас и что отстало, показывает `/root-status`.
+
+## Версия и обновления
+
+Версия шаблона — [`.template/version`](.template/version), выпуск — аннотированный тег `vX.Y.Z` на
+коммите, где файл называет этот тег; в аннотации — что нового и что форку сделать руками. Minor —
+новое и ломающее для форка, patch — исправления. Корень проекта хранит в `.template/version`
+версию, из которой взят, и забирает новую по `/root-status`: теги шаблона — в ссылки
+`refs/template/*`, с тегами корня `app-vX.Y.Z` они не смешиваются; разница `CLAUDE.md`,
+`.gitignore` и `.claude/` переносится по смыслу, затем `.template/version` — новый тег.
+
+## Часть экосистемы stit
+
+Это один из открытых шаблонов stit (Apache-2.0) — фундамент «-1 уровня»,
+берите бесплатно и владейте. Карта всех шаблонов и точка входа —
+**[витрина stit](https://github.com/stit-core)**. Нужна
+команда, стандарт или поддержка — **[пишите в Telegram @gommgo](https://t.me/gommgo)**.
+
+## Лицензия
+
+**Apache-2.0** — см. [`LICENSE`](LICENSE).
