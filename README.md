@@ -11,7 +11,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563eb)](LICENSE)
 [![Часть stit](https://img.shields.io/badge/stit-открытые_шаблоны-6366f1)](https://github.com/stit-core)
-[![Version](https://img.shields.io/badge/version-0.1.0-0ea5e9)](.template/version)
+[![Version](https://img.shields.io/badge/version-0.1.1-0ea5e9)](.template/version)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-сессия_корня-22c55e)](#что-внутри)
 
 </div>
@@ -51,11 +51,13 @@
 ## Как завести корень
 
 Шаги ведёт `/init-root`: смотрит, что уже есть в системе и в папке, и делает недостающее по порядку;
-организации, репо, коммит и push — с «да» человека.
+организацию заводит человек, репо, коммит и push — с его «да».
 
-1. **Организация.** В Gitea (`git.stit.tech`) — организация `<org>` с видимостью «ограниченная»,
-   репо в ней публичные: их видят все сотрудники. На GitHub — организация `<org>`, когда проект там
-   публикуется. В обеих — пустой репо `harness`.
+1. **Организация** — её заводит человек в вебе. В Gitea (`git.stit.tech`) — организация `<org>` с
+   видимостью «ограниченная», репо в ней публичные: их видят все сотрудники; есть там учётные записи
+   заказчиков — видимость решает владелец. На GitHub — организация `<org>`, когда проект там
+   публикуется. Пустой репо `harness`: на GitHub — всегда, в Gitea — только для копии корня (клон
+   шаблона), а форк Use this template создаёт его сам.
 2. **Шаблон — в `~/git/<org>/`.** Рабочая копия корня — сама папка организации, своей папки у неё
    нет. Форк: в Gitea `stit-core/harness-template` → **Use this template** → `<org>/harness`, затем
    ```bash
@@ -66,7 +68,7 @@
    ```bash
    git clone --no-tags -o template git@git.stit.tech:stit-core/harness-template.git ~/git/<org>
    cd ~/git/<org> && git remote add origin git@git.stit.tech:<org>/harness.git
-   git config branch.main.remote origin          # push ветки — в проект, не в шаблон
+   git config branch.main.remote origin          # upstream ветки — проект, не шаблон
    ```
    Дальше — в обоих случаях:
    ```bash
@@ -74,15 +76,17 @@
    git remote set-url --push template no_push    # в шаблон из проекта не пушат
    ```
 3. **Карта проекта.** `claude` в `~/git/<org>/` → `/init-root`: имя проекта и `<org>` в `CLAUDE.md`,
-   этап и следующий шаг, папка `local/`. `README.md` шаблона уходит: о проекте говорят карта и
-   профиль организации.
+   этап и следующий шаг, папка `local/`. `README.md` шаблона уходит вместе с его двумя строками в
+   `.gitignore`: о проекте говорят карта и профиль организации. `LICENSE` остаётся — в корне тексты
+   шаблона под Apache-2.0.
 4. **Профили организации** — свои git-репо в папках корня: `.profile/` — `<org>/.profile` в Gitea
    (`README.md`), `.github/` — `<org>/.github` на GitHub (`profile/README.md`). Текст один: что за
    проект, статус, репозитории; ссылки — каждый на свой хостинг.
 5. **Форки шаблонов** — вложенными папками, по порядку работы: первым `strategy/`
-   (`business-strategy-template`), код-репо — на шаге кода, по stable-артефактам стратегии. Remote у
-   каждого — `origin` (Gitea `<org>/<репо>`), `github` (GitHub) и `template` (`stit-core/<шаблон>`);
-   как форкать — README шаблона. Новая папка — новая строка «Что где» в `CLAUDE.md`.
+   (`business-strategy-template`), код-репо — на шаге кода, по stable-артефактам стратегии. Стратегия —
+   клон шаблона с историей, код-репо — форк, как в README своего шаблона; remote у каждого — `origin`
+   (Gitea `<org>/<репо>`), `github` (GitHub) и `template` (`stit-core/<шаблон>`) с закрытым push. Новая
+   папка — новая строка «Что где» в `CLAUDE.md`.
 6. **Публикация.** Цельный шаг — коммит и тег: у корня и стратегии — `app-vX.Y.Z` (теги шаблона
    `vX.Y.Z` приходят в форк стратегии и с ними не смешиваются), у кода — `vX.Y.Z`. Перед push — в
    папке репо `gitleaks git .` и `gitleaks dir .`; push — в `origin` и `github`.
