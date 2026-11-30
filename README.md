@@ -11,7 +11,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563eb)](LICENSE)
 [![Часть stit](https://img.shields.io/badge/stit-открытые_шаблоны-6366f1)](https://github.com/stit-core)
-[![Version](https://img.shields.io/badge/version-0.1.1-0ea5e9)](.template/version)
+[![Version](https://img.shields.io/badge/version-0.1.2-0ea5e9)](.template/version)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-сессия_корня-22c55e)](#что-внутри)
 
 </div>
