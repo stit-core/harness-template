@@ -2,11 +2,16 @@
 /*
 !/.gitignore
 !/CLAUDE.md
+!/AGENTS.md
 !/LICENSE
 !/.claude/
 /.claude/*
 !/.claude/settings.json
 !/.claude/skills/
+!/.agents/
+/.agents/*
+!/.agents/rules/
+!/.agents/skills/
 !/.template/
 # README шаблона: в корне проекта его нет — /init-root снимает файл вместе с этими двумя строками
 !/README.md

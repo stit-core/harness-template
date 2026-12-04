@@ -5,14 +5,15 @@
 ### Корень проекта stit: одна папка, одна карта, одна сессия
 
 Шаблон корня проекта экосистемы stit. Корень — небольшой репо `<org>/harness`, его рабочая копия —
-сама папка организации `~/git/<org>/`; в нём карта проекта `CLAUDE.md`, общие запреты сессии и два
-скилла корня. Из корня одна сессия Claude Code ведёт всю работу — стратегию, инфру и код, в каждом
-репо его скиллами.
+сама папка организации `~/git/<org>/`; в нём карта проекта `CLAUDE.md` (и симлинк `AGENTS.md`),
+общие запреты сессии, три скилла корня и подключение `.agents/` для работы из разных агентов
+(Claude Code, Codex, Antigravity). Из корня одна сессия ведёт всю работу — стратегию, инфру и код,
+в каждом репо его скиллами.
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563eb)](LICENSE)
 [![Часть stit](https://img.shields.io/badge/stit-открытые_шаблоны-6366f1)](https://github.com/stit-core)
-[![Version](https://img.shields.io/badge/version-0.1.2-0ea5e9)](.template/version)
-[![Claude Code](https://img.shields.io/badge/Claude_Code-сессия_корня-22c55e)](#что-внутри)
+[![Version](https://img.shields.io/badge/version-0.2.0-0ea5e9)](.template/version)
+[![Agents](https://img.shields.io/badge/Claude_%7C_Codex_%7C_Antigravity-сессия_корня-22c55e)](#что-внутри)
 
 </div>
 
@@ -23,7 +24,7 @@
 ## Место в экосистеме
 
 ```
-~/git/<org>/            ← вы здесь: корень проекта <org>/harness — CLAUDE.md, .claude/, local/
+~/git/<org>/            ← вы здесь: корень проекта <org>/harness — CLAUDE.md, AGENTS.md, .claude/, .agents/, local/
 ├─ strategy/            ← business-strategy-template: проектирование — первым после корня
 ├─ infra/               ← project-infra-template-compose: хаб — программы сквозных задач, выкатка
 ├─ backend/ frontend/ site/ <bot>/ mobile/   ← код по stable-артефактам strategy
@@ -41,11 +42,13 @@
 
 | Файл | Что |
 |---|---|
-| [`CLAUDE.md`](CLAUDE.md) | заготовка карты проекта: что где, как развивается проект — порядок работы от корня к коду, как работаем; плейсхолдеры — `<Имя проекта>`, `<org>` и подсказки в угловых скобках |
+| [`CLAUDE.md`](CLAUDE.md) и `AGENTS.md` | заготовка карты проекта (симлинк `AGENTS.md → CLAUDE.md`): что где, как развивается проект, как работаем (включая формат отчёта «саммари + 5 пунктов»); плейсхолдеры — `<Имя проекта>`, `<org>` и подсказки в угловых скобках |
+| [`.agents/`](.agents/rules/subrepos.md) | универсальное подключение скиллов корня (`.agents/skills/`) и памятка работы с подрепо (`.agents/rules/subrepos.md`) для Codex, Antigravity и других клиентов |
 | [`.claude/settings.json`](.claude/settings.json) | общие запреты сессии корня: обход хуков, переписывание истории, удаление данных, секреты, публикация пакетов; автопамять выключена |
 | [`.gitignore`](.gitignore) | в git корня — только его файлы: репо проекта — свои git-репо, `local/` — локальное |
 | [`/init-root`](.claude/skills/init-root/SKILL.md) | завести корень и поднять репо проекта по порядку: что есть в системе, карта, `local/`, организация, профили, форки шаблонов, публикация |
-| [`/root-status`](.claude/skills/root-status/SKILL.md) | срез «где мы» по всем репо: ветки, незакоммиченное, теги, отставание от шаблонов, сверка с картой |
+| [`/root-status`](.claude/skills/root-status/SKILL.md) | срез «где мы» по всем репо: ветки, незакоммиченное, теги, отставание от шаблонов, сверка с картой, открытые сроки |
+| [`/plan-fact`](.claude/skills/plan-fact/SKILL.md) | таблица «план — факт»: когда назвали срок, как его сдвигали, когда сделали и почему; время — по часам, следующий срок — по похожим задачам; данные — в `local/plan-fact/`, не в git |
 | [`.template/version`](.template/version) | версия шаблона, из которой взят корень |
 
 ## Как завести корень
@@ -75,7 +78,7 @@
    git remote add github git@github.com:<org>/harness.git
    git remote set-url --push template no_push    # в шаблон из проекта не пушат
    ```
-3. **Карта проекта.** `claude` в `~/git/<org>/` → `/init-root`: имя проекта и `<org>` в `CLAUDE.md`,
+3. **Карта проекта.** Откройте сессию агента (Claude Code, Codex или Antigravity) в `~/git/<org>/` → `/init-root`: имя проекта и `<org>` в `CLAUDE.md`,
    этап и следующий шаг, папка `local/`. `README.md` шаблона уходит вместе с его двумя строками в
    `.gitignore`: о проекте говорят карта и профиль организации. `LICENSE` остаётся — в корне тексты
    шаблона под Apache-2.0.
