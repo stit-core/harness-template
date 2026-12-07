@@ -13,5 +13,7 @@
 !/.agents/rules/
 !/.agents/skills/
 !/.template/
-# README шаблона: в корне проекта его нет — /init-root снимает файл вместе с этими двумя строками
+# Файлы самого шаблона: в корне проекта их нет — /init-root снимает их вместе с этим блоком
 !/README.md
+!/Makefile
+!/.claude/plans/
